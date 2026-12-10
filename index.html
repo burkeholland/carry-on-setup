@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carry-on | Conference packing list</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    :root { --ink: #181831; --sky: #b8bcff; --green: #066043; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 28px 5vw;
+      color: var(--ink);
+      background: radial-gradient(#18183121 1px, transparent 1.5px) 0 0 / 22px 22px var(--sky);
+      font-family: system-ui, sans-serif;
+    }
+    main {
+      width: min(100%, 1120px);
+      display: grid;
+      grid-template-columns: 38% 62%;
+      background: #fffdf6;
+      border: 3px solid;
+      border-radius: 32px;
+      box-shadow: 7px 9px var(--ink);
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.4em;
+      background: #ffce49;
+      border-right: 3px dashed;
+      padding: 2em 0;
+    }
+    h1 {
+      margin: 0;
+      font: 850 min(6.35vw, 79px)/1 system-ui, sans-serif;
+      letter-spacing: -.04em;
+    }
+    header svg { width: 73%; }
+    section { padding: min(4vw, 50px); }
+    h2 {
+      margin: 0;
+      font: 750 clamp(15px, 1.6vw, 20px)/1.2 system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+    .summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin: 12px 0 25px;
+    }
+    strong { font-size: min(4.25vw, 53px); letter-spacing: -.055em; line-height: 1.2; }
+    output {
+      font-size: min(2.15vw, 27px);
+      color: var(--green);
+      font-weight: 700;
+      letter-spacing: -.03em;
+    }
+    output.error { color: #ad2b13; }
+    label {
+      display: flex;
+      align-items: center;
+      gap: .65em;
+      font-size: min(2.85vw, 36px);
+      letter-spacing: -.035em;
+      font-weight: 600;
+      padding: .56em;
+      border-radius: .38em;
+      cursor: pointer;
+    }
+    label + label { margin-top: .24em; }
+    label:hover { background: #eeedff; }
+    label:has(:checked) { background: #c4f6d9; color: var(--green); }
+    input {
+      appearance: none;
+      cursor: pointer;
+      margin: 0;
+      font: inherit;
+      width: 1.13em;
+      height: 1.13em;
+      border: 3px solid var(--ink);
+      border-radius: .28em;
+      display: grid;
+      place-content: center;
+      background: white;
+    }
+    input:focus-visible { outline: 4px solid #4741df; outline-offset: 4px; }
+    input:checked { background: var(--green); border-color: var(--green); }
+    input:checked::after {
+      content: '';
+      width: .48em;
+      height: .24em;
+      border: solid white;
+      border-width: 0 0 .12em .12em;
+      transform: translateY(-.06em) rotate(-45deg);
+    }
+    @media (max-width: 760px) {
+      main { grid-template-columns: 100%; max-width: 540px; border-radius: 22px; }
+      header { flex-direction: row; padding: 16px 0; border: 0; border-bottom: 3px dashed; gap: 4%; }
+      header svg { width: 26%; }
+      h1 { font-size: min(10.5vw, 63px); }
+      section { padding: min(6vw, 34px) min(4.5vw, 28px); }
+      h2 { font-size: min(3.85vw, 18px); }
+      .summary { margin: 8px 0 16px; }
+      strong { font-size: min(7.3vw, 43px); }
+      output { font-size: min(4.5vw, 24px); }
+      label { font-size: min(5.8vw, 32px); padding: .7em .4em; }
+      input { border-width: 2px; }
+    }
+    @media (forced-colors: active) { input { appearance: auto; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Carry-on</h1>
+      <svg viewBox="0 0 300 270" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <ellipse cx="148" cy="251" rx="96" ry="8" fill="#e9a12c" stroke="none"/>
+        <g transform="rotate(-10 150 145)">
+          <path d="M120 88V34q0-8 9-8h43q9 0 9 8v54" stroke-width="12"/>
+          <rect x="110" y="16" width="80" height="22" rx="10" fill="#fffdf6"/>
+          <g fill="currentColor">
+            <rect x="72" y="213" width="19" height="24" rx="9"/>
+            <rect x="192" y="213" width="19" height="24" rx="9"/>
+          </g>
+          <rect x="56" y="71" width="199" height="151" rx="29" fill="#3932bb"/>
+          <rect x="48" y="71" width="179" height="151" rx="29" fill="#625bff"/>
+          <path d="M87 96v99m33-99v99m33-99v99m33-99v99" stroke="#3932bb" stroke-width="9"/>
+          <circle cx="105" cy="143" r="40" fill="#fffdf6"/>
+          <path d="M78 151l17-11-4-22 7-4 11 18 16-9q12-3 6 8l-16 13 5 20-7 4-13-17-16 8-5 7-5-13z" fill="currentColor" stroke="none"/>
+          <g transform="rotate(28 185 100)">
+            <path d="M175 89q-9-46 10-43t-1 43" stroke-width="4"/>
+            <path d="M161 92l12-14h18l12 14v47h-42z" fill="#ff8668"/>
+            <circle cx="182" cy="92" r="4" fill="currentColor" stroke="none"/>
+            <path d="M173 114h18m-18 10h11" stroke-width="4"/>
+          </g>
+          <path d="M151 180l47-12 5 19-47 12z" fill="#8af0bc" stroke-width="4"/>
+        </g>
+        <path d="M42 29q2 22 21 23-19 2-21 23-2-21-21-23 19-1 21-23zM260 161q2 28 23 29-21 2-23 29-2-27-23-29 21-1 23-29z" fill="#fffdf6" stroke-width="4"/>
+      </svg>
+    </header>
+    <section aria-labelledby="list-title">
+      <h2 id="list-title">Conference packing list</h2>
+      <div class="summary">
+        <strong aria-live="polite" id="count">0 of 3 packed</strong>
+        <output id="status"></output>
+      </div>
+      <form autocomplete="off">
+        <label><input type="checkbox" value="hdmi">HDMI adapter</label>
+        <label><input type="checkbox" value="charger">Laptop charger</label>
+        <label><input type="checkbox" value="clicker">Slide clicker</label>
+      </form>
+    </section>
+  </main>
+  <script>
+    const items = [...document.querySelectorAll('input')];
+    const count = document.getElementById('count');
+    const message = document.getElementById('status');
+
+    function updateCount() {
+      const packed = items.filter(item => item.checked);
+      count.textContent = `${packed.length} of ${items.length} packed`;
+      return packed.map(item => item.value);
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('carry-on:packedItems') ?? '[]');
+      for (const item of items) item.checked = saved.includes(item.value);
+      updateCount();
+    } catch {
+      message.className = 'error';
+      message.textContent = 'Load failed';
+    }
+
+    document.querySelector('form').addEventListener('change', () => {
+      const packed = updateCount();
+      try {
+        localStorage.setItem('carry-on:packed', JSON.stringify(packed));
+        message.className = '';
+        message.textContent = 'Saved';
+      } catch {
+        message.className = 'error';
+        message.textContent = 'Not saved';
+      }
+    });
+  </script>
+</body>
+</html>
